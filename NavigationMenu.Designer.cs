@@ -31,6 +31,7 @@
             lblTieuDe = new Label();
             lblPhuDe = new Label();
             lblHuongDan = new Label();
+            btnBai01 = new Button();
             btnBai02 = new Button();
             btnBai03 = new Button();
             btnBai04 = new Button();
@@ -70,6 +71,24 @@
             lblHuongDan.Text = "Chọn một bài thực hành để mở form điều hướng.";
             lblHuongDan.TextAlign = ContentAlignment.MiddleCenter;
             //
+            // btnBai01
+            //
+            btnBai01.BackColor = Color.FromArgb(51, 122, 183);
+            btnBai01.Cursor = Cursors.Hand;
+            btnBai01.FlatAppearance.BorderSize = 0;
+            btnBai01.FlatAppearance.MouseDownBackColor = Color.FromArgb(40, 96, 145);
+            btnBai01.FlatAppearance.MouseOverBackColor = Color.FromArgb(64, 138, 204);
+            btnBai01.FlatStyle = FlatStyle.Flat;
+            btnBai01.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+            btnBai01.ForeColor = Color.White;
+            btnBai01.Location = new Point(80, 200);
+            btnBai01.Name = "btnBai01";
+            btnBai01.Size = new Size(270, 105);
+            btnBai01.TabIndex = 3;
+            btnBai01.Text = "Bài 01\nHiển thị HTML";
+            btnBai01.UseVisualStyleBackColor = false;
+            btnBai01.Click += btnBai01_Click;
+            //
             // btnBai02
             //
             btnBai02.BackColor = Color.FromArgb(51, 122, 183);
@@ -80,10 +99,10 @@
             btnBai02.FlatStyle = FlatStyle.Flat;
             btnBai02.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai02.ForeColor = Color.White;
-            btnBai02.Location = new Point(150, 200);
+            btnBai02.Location = new Point(380, 200);
             btnBai02.Name = "btnBai02";
-            btnBai02.Size = new Size(300, 112);
-            btnBai02.TabIndex = 3;
+            btnBai02.Size = new Size(270, 105);
+            btnBai02.TabIndex = 4;
             btnBai02.Text = "Bài 02\nDownload trang web";
             btnBai02.UseVisualStyleBackColor = false;
             btnBai02.Click += btnBai02_Click;
@@ -98,10 +117,10 @@
             btnBai03.FlatStyle = FlatStyle.Flat;
             btnBai03.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai03.ForeColor = Color.White;
-            btnBai03.Location = new Point(530, 200);
+            btnBai03.Location = new Point(680, 200);
             btnBai03.Name = "btnBai03";
-            btnBai03.Size = new Size(300, 112);
-            btnBai03.TabIndex = 4;
+            btnBai03.Size = new Size(270, 105);
+            btnBai03.TabIndex = 5;
             btnBai03.Text = "Bài 03\nWeb Browser";
             btnBai03.UseVisualStyleBackColor = false;
             btnBai03.Click += btnBai03_Click;
@@ -116,10 +135,10 @@
             btnBai04.FlatStyle = FlatStyle.Flat;
             btnBai04.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai04.ForeColor = Color.White;
-            btnBai04.Location = new Point(150, 345);
+            btnBai04.Location = new Point(205, 330);
             btnBai04.Name = "btnBai04";
-            btnBai04.Size = new Size(300, 112);
-            btnBai04.TabIndex = 5;
+            btnBai04.Size = new Size(270, 105);
+            btnBai04.TabIndex = 6;
             btnBai04.Text = "Bài 04\nQuản lý phòng vé";
             btnBai04.UseVisualStyleBackColor = false;
             btnBai04.Click += btnBai04_Click;
@@ -134,17 +153,17 @@
             btnBai07.FlatStyle = FlatStyle.Flat;
             btnBai07.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
             btnBai07.ForeColor = Color.White;
-            btnBai07.Location = new Point(530, 345);
+            btnBai07.Location = new Point(505, 330);
             btnBai07.Name = "btnBai07";
-            btnBai07.Size = new Size(300, 112);
-            btnBai07.TabIndex = 6;
+            btnBai07.Size = new Size(270, 105);
+            btnBai07.TabIndex = 7;
             btnBai07.Text = "Bài 07\nHôm nay ăn gì?";
             btnBai07.UseVisualStyleBackColor = false;
             btnBai07.Click += btnBai07_Click;
             //
             // NavigationMenu
             //
-            AcceptButton = btnBai02;
+            AcceptButton = btnBai01;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
@@ -153,6 +172,7 @@
             Controls.Add(btnBai04);
             Controls.Add(btnBai03);
             Controls.Add(btnBai02);
+            Controls.Add(btnBai01);
             Controls.Add(lblHuongDan);
             Controls.Add(lblPhuDe);
             Controls.Add(lblTieuDe);
@@ -169,6 +189,7 @@
         private Label lblTieuDe;
         private Label lblPhuDe;
         private Label lblHuongDan;
+        private Button btnBai01;
         private Button btnBai02;
         private Button btnBai03;
         private Button btnBai04;
