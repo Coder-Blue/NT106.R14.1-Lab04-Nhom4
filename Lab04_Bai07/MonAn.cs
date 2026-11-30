@@ -15,6 +15,7 @@ public class KetQuaDanhSach
 {
     public List<MonAn> DanhSach = new List<MonAn>();
     public int Tong = 0;
+    public bool CoTong = false;
     public bool ThanhCong = false;
     public string ThongBao = string.Empty;
 }

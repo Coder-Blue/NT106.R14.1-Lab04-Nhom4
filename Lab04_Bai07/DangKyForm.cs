@@ -30,24 +30,33 @@ public partial class DangKyForm : Form
         lblThongBao.ForeColor = Color.FromArgb(80, 80, 80);
         lblThongBao.Text = "Đang tạo tài khoản...";
 
-        var ketQua = await ApiHelper.DangKyAsync(
-            tenDangNhap, email, matKhau, txtHo.Text.Trim(), txtTen.Text.Trim());
-        if (IsDisposed)
+        try
         {
-            return;
-        }
+            var ketQua = await ApiHelper.DangKyAsync(
+                tenDangNhap, email, matKhau, txtHo.Text.Trim(), txtTen.Text.Trim());
+            if (IsDisposed)
+            {
+                return;
+            }
 
-        if (ketQua.ThanhCong)
+            if (ketQua.ThanhCong)
+            {
+                MessageBox.Show(this, ketQua.ThongBao, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                DialogResult = DialogResult.OK;
+                Close();
+                return;
+            }
+
+            lblThongBao.ForeColor = Color.FromArgb(190, 60, 60);
+            lblThongBao.Text = ketQua.ThongBao;
+        }
+        finally
         {
-            MessageBox.Show(this, ketQua.ThongBao, "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-            DialogResult = DialogResult.OK;
-            Close();
-            return;
+            if (!IsDisposed)
+            {
+                btnDangKy.Enabled = true;
+            }
         }
-
-        btnDangKy.Enabled = true;
-        lblThongBao.ForeColor = Color.FromArgb(190, 60, 60);
-        lblThongBao.Text = ketQua.ThongBao;
     }
 }
