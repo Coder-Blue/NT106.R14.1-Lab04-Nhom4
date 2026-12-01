@@ -12,7 +12,7 @@
 
 ## Chạy API Bài 07
 
-Bài 07 không xài API `nt106.uitiot.vn` nữa mà chạy API riêng ở máy. Mở terminal khác rồi chạy:
+Bài 07 không xài API `nt106.uitiot.vn` nữa mà chạy API riêng ở máy. Khi mở form Bài 07, app sẽ tự chạy API local; không cần mở terminal riêng. Nếu muốn chạy tay (hoặc app báo không khởi động được) thì chạy:
 
 ```bash
 dotnet run --project Lab04_Bai07/Api
@@ -33,6 +33,6 @@ Không thì mở `NT106.R14.1-Lab04-Nhom4.slnx` bằng Visual Studio rồi F5. M
 
 ## Lưu ý
 
-- Bài 04 cần mạng. Bài 07 chạy API local nên không cần mạng, nhưng phải chạy `Lab04_Bai07/Api` trước.
+- Bài 04 cần mạng. Bài 07 dùng API local; app tự chạy `Lab04_Bai07/Api` khi mở Bài 07, nếu không được thì chạy tay theo hướng dẫn ở trên.
 - Ảnh trong `Lab04_Bai07/hinh-anh` là lấy từ Lab03, không phải ảnh tự làm.
 - Code ưu tiên dễ đọc, chỗ nào hơi lủng củng thì thông cảm.

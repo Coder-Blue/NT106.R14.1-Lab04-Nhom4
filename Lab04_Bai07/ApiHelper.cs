@@ -234,6 +234,21 @@ public static class ApiHelper
                int.TryParse(total.GetString(), out tong);
     }
 
+    public static async Task<bool> KiemTraApiAsync(CancellationToken token = default)
+    {
+        try
+        {
+            using var cts = CancellationTokenSource.CreateLinkedTokenSource(token);
+            cts.CancelAfter(TimeSpan.FromSeconds(2));
+            using var phanHoi = await Http.GetAsync(DiaChiGoc + "/health", cts.Token);
+            return phanHoi.IsSuccessStatusCode;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
     public static async Task<(bool ThanhCong, string ThongBao)> DangNhapAsync(
         string tenDangNhap, string matKhau)
     {

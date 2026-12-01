@@ -7,7 +7,51 @@ public partial class Bai07Form : Form
     public Bai07Form()
     {
         InitializeComponent();
+        Load += Bai07Form_Load;
+        FormClosed += (_, _) => ApiKhoiDongHelper.DungApi();
         CapNhatTrangThai();
+    }
+
+    private async void Bai07Form_Load(object? sender, EventArgs e)
+    {
+        btnDangNhap.Enabled = false;
+        btnDangKy.Enabled = false;
+        lblTrangThai.Text = "Đang khởi động API local...";
+
+        var thanhCong = false;
+        try
+        {
+            thanhCong = await ApiKhoiDongHelper.DamBaoApiAsync();
+        }
+        catch
+        {
+            thanhCong = false;
+        }
+
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        btnDangNhap.Enabled = true;
+        btnDangKy.Enabled = true;
+        CapNhatTrangThai();
+
+        if (!thanhCong)
+        {
+            lblTrangThai.Text = "Không khởi động được API local.";
+            MessageBox.Show(this,
+                "Không khởi động được API local.\n\n" +
+                "Chạy tay lệnh sau trong thư mục repo:\n" +
+                "dotnet run --project Lab04_Bai07/Api",
+                "Bài 07", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (!PhienDangNhap.DaDangNhap())
+        {
+            lblTrangThai.Text = "API local đã sẵn sàng. Chưa đăng nhập";
+        }
     }
 
     private void CapNhatTrangThai()
