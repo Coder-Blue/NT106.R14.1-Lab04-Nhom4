@@ -39,6 +39,7 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai03
             btnMo = new Button();
             btnTaiHtml = new Button();
             btnTaiHinh = new Button();
+            btnTaiCssJs = new Button();
             btnXemNguon = new Button();
             webView = new Microsoft.Web.WebView2.WinForms.WebView2();
             statusStrip = new StatusStrip();
@@ -62,6 +63,7 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai03
             panelTop.Controls.Add(btnMo);
             panelTop.Controls.Add(btnTaiHtml);
             panelTop.Controls.Add(btnTaiHinh);
+            panelTop.Controls.Add(btnTaiCssJs);
             panelTop.Controls.Add(btnXemNguon);
             panelTop.Dock = DockStyle.Top;
             panelTop.Location = new Point(0, 0);
@@ -87,7 +89,7 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai03
             lblMoTa.Name = "lblMoTa";
             lblMoTa.Size = new Size(900, 22);
             lblMoTa.TabIndex = 1;
-            lblMoTa.Text = "Xem website, tải file HTML, tải hình ảnh và xem mã nguồn.";
+            lblMoTa.Text = "Xem website, tải file HTML, tải hình ảnh, tải CSS/JS và xem mã nguồn.";
             //
             // btnQuayLai
             //
@@ -213,6 +215,24 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai03
             btnTaiHinh.UseVisualStyleBackColor = false;
             btnTaiHinh.Click += btnTaiHinh_Click;
             //
+            // btnTaiCssJs
+            //
+            btnTaiCssJs.BackColor = Color.FromArgb(51, 122, 183);
+            btnTaiCssJs.Cursor = Cursors.Hand;
+            btnTaiCssJs.FlatAppearance.BorderSize = 0;
+            btnTaiCssJs.FlatAppearance.MouseDownBackColor = Color.FromArgb(40, 96, 145);
+            btnTaiCssJs.FlatAppearance.MouseOverBackColor = Color.FromArgb(64, 138, 204);
+            btnTaiCssJs.FlatStyle = FlatStyle.Flat;
+            btnTaiCssJs.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnTaiCssJs.ForeColor = Color.White;
+            btnTaiCssJs.Location = new Point(340, 124);
+            btnTaiCssJs.Name = "btnTaiCssJs";
+            btnTaiCssJs.Size = new Size(140, 30);
+            btnTaiCssJs.TabIndex = 10;
+            btnTaiCssJs.Text = "Tải CSS/JS";
+            btnTaiCssJs.UseVisualStyleBackColor = false;
+            btnTaiCssJs.Click += btnTaiCssJs_Click;
+            //
             // btnXemNguon
             //
             btnXemNguon.BackColor = Color.FromArgb(51, 122, 183);
@@ -223,10 +243,10 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai03
             btnXemNguon.FlatStyle = FlatStyle.Flat;
             btnXemNguon.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnXemNguon.ForeColor = Color.White;
-            btnXemNguon.Location = new Point(340, 124);
+            btnXemNguon.Location = new Point(488, 124);
             btnXemNguon.Name = "btnXemNguon";
             btnXemNguon.Size = new Size(140, 30);
-            btnXemNguon.TabIndex = 10;
+            btnXemNguon.TabIndex = 11;
             btnXemNguon.Text = "Xem mã nguồn";
             btnXemNguon.UseVisualStyleBackColor = false;
             btnXemNguon.Click += btnXemNguon_Click;
@@ -303,6 +323,7 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai03
         private Button btnMo;
         private Button btnTaiHtml;
         private Button btnTaiHinh;
+        private Button btnTaiCssJs;
         private Button btnXemNguon;
         private Microsoft.Web.WebView2.WinForms.WebView2 webView;
         private StatusStrip statusStrip;
