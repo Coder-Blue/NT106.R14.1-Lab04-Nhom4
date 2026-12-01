@@ -4,11 +4,19 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07;
 
 public static class AnhMonAnHelper
 {
-    private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+    private static readonly HttpClient Http = TaoHttpClient();
 
-    public static Image? LayAnhCucBo(string tenMonAn)
+    private static HttpClient TaoHttpClient()
     {
-        var ten = tenMonAn.ToLowerInvariant();
+        var client = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) NT106-Lab04");
+        return client;
+    }
+
+    public static Image? LayAnhCucBo(string? tenMonAn)
+    {
+        var ten = (tenMonAn ?? string.Empty).ToLowerInvariant();
         string tenFile;
 
         if (ten.Contains("bún riêu") || ten.Contains("bun rieu"))
@@ -51,14 +59,21 @@ public static class AnhMonAnHelper
             return null;
         }
 
-        using var luong = new FileStream(duongDan, FileMode.Open, FileAccess.Read);
-        using var hinh = Image.FromStream(luong);
-        return new Bitmap(hinh);
+        try
+        {
+            using var luong = new FileStream(duongDan, FileMode.Open, FileAccess.Read);
+            using var hinh = Image.FromStream(luong);
+            return new Bitmap(hinh);
+        }
+        catch
+        {
+            return null;
+        }
     }
 
     public static async Task<Image?> TaiAnhTuXaAsync(MonAn mon)
     {
-        if (!Uri.TryCreate(mon.HinhAnh, UriKind.Absolute, out var diaChiAnh) ||
+        if (!Uri.TryCreate(mon.HinhAnh ?? string.Empty, UriKind.Absolute, out var diaChiAnh) ||
             (diaChiAnh.Scheme != Uri.UriSchemeHttp && diaChiAnh.Scheme != Uri.UriSchemeHttps))
         {
             return null;

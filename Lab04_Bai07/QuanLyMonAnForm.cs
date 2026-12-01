@@ -8,6 +8,8 @@ public partial class QuanLyMonAnForm : Form
     private int tongCuaToi = 0;
     private int trangTatCa = 1;
     private int tongTatCa = 0;
+    private bool dangTaiCuaToi = false;
+    private bool dangTaiTatCa = false;
 
     public QuanLyMonAnForm()
     {
@@ -164,60 +166,92 @@ public partial class QuanLyMonAnForm : Form
 
     private async Task TaiCuaToiAsync()
     {
-        lblThongBao.Text = "Đang tải món ăn của bạn...";
-        var ketQua = await ApiHelper.LayDanhSachAsync(
-            "/api/v1/monan/my-dishes", trangCuaToi, SoDongMoiTrang);
-        if (IsDisposed)
+        if (dangTaiCuaToi)
         {
             return;
         }
 
-        if (!ketQua.ThanhCong)
+        dangTaiCuaToi = true;
+        try
         {
-            lblThongBao.Text = ketQua.ThongBao;
-            return;
-        }
+            while (true)
+            {
+                lblThongBao.Text = "Đang tải món ăn của bạn...";
+                var ketQua = await ApiHelper.LayDanhSachAsync(
+                    "/api/v1/monan/my-dishes", trangCuaToi, SoDongMoiTrang);
+                if (IsDisposed)
+                {
+                    return;
+                }
 
-        tongCuaToi = ketQua.Tong;
-        if (ketQua.DanhSach.Count == 0 && trangCuaToi > 1)
+                if (!ketQua.ThanhCong)
+                {
+                    lblThongBao.Text = ketQua.ThongBao;
+                    return;
+                }
+
+                tongCuaToi = ketQua.Tong;
+                if (ketQua.DanhSach.Count == 0 && trangCuaToi > 1)
+                {
+                    trangCuaToi--;
+                    continue;
+                }
+
+                HienThiDanhSach(dgvCuaToi, ketQua.DanhSach);
+                CapNhatPhanTrangCuaToi();
+                lblThongBao.Text = $"Có {tongCuaToi} món ăn do bạn đóng góp.";
+                return;
+            }
+        }
+        finally
         {
-            trangCuaToi--;
-            await TaiCuaToiAsync();
-            return;
+            dangTaiCuaToi = false;
         }
-
-        HienThiDanhSach(dgvCuaToi, ketQua.DanhSach);
-        CapNhatPhanTrangCuaToi();
-        lblThongBao.Text = $"Có {tongCuaToi} món ăn do bạn đóng góp.";
     }
 
     private async Task TaiTatCaAsync()
     {
-        lblThongBao.Text = "Đang tải món ăn cộng đồng...";
-        var ketQua = await ApiHelper.LayDanhSachAsync(
-            "/api/v1/monan/all", trangTatCa, SoDongMoiTrang);
-        if (IsDisposed)
+        if (dangTaiTatCa)
         {
             return;
         }
 
-        if (!ketQua.ThanhCong)
+        dangTaiTatCa = true;
+        try
         {
-            lblThongBao.Text = ketQua.ThongBao;
-            return;
-        }
+            while (true)
+            {
+                lblThongBao.Text = "Đang tải món ăn cộng đồng...";
+                var ketQua = await ApiHelper.LayDanhSachAsync(
+                    "/api/v1/monan/all", trangTatCa, SoDongMoiTrang);
+                if (IsDisposed)
+                {
+                    return;
+                }
 
-        tongTatCa = ketQua.Tong;
-        if (ketQua.DanhSach.Count == 0 && trangTatCa > 1)
+                if (!ketQua.ThanhCong)
+                {
+                    lblThongBao.Text = ketQua.ThongBao;
+                    return;
+                }
+
+                tongTatCa = ketQua.Tong;
+                if (ketQua.DanhSach.Count == 0 && trangTatCa > 1)
+                {
+                    trangTatCa--;
+                    continue;
+                }
+
+                HienThiDanhSach(dgvTatCa, ketQua.DanhSach);
+                CapNhatPhanTrangTatCa();
+                lblThongBao.Text = $"Cộng đồng có {tongTatCa} món ăn.";
+                return;
+            }
+        }
+        finally
         {
-            trangTatCa--;
-            await TaiTatCaAsync();
-            return;
+            dangTaiTatCa = false;
         }
-
-        HienThiDanhSach(dgvTatCa, ketQua.DanhSach);
-        CapNhatPhanTrangTatCa();
-        lblThongBao.Text = $"Cộng đồng có {tongTatCa} món ăn.";
     }
 
     private async void btnLamMoiCuaToi_Click(object sender, EventArgs e)
@@ -278,14 +312,26 @@ public partial class QuanLyMonAnForm : Form
             return;
         }
 
-        var ketQua = await ApiHelper.XoaMonAnAsync(id);
-        MessageBox.Show(this, ketQua.ThongBao, "Thông báo",
-            MessageBoxButtons.OK, ketQua.ThanhCong ? MessageBoxIcon.Information : MessageBoxIcon.Error);
+        btnXoa.Enabled = false;
 
-        if (ketQua.ThanhCong)
+        try
         {
-            await TaiCuaToiAsync();
-            await TaiTatCaAsync();
+            var ketQua = await ApiHelper.XoaMonAnAsync(id);
+            MessageBox.Show(this, ketQua.ThongBao, "Thông báo",
+                MessageBoxButtons.OK, ketQua.ThanhCong ? MessageBoxIcon.Information : MessageBoxIcon.Error);
+
+            if (ketQua.ThanhCong)
+            {
+                await TaiCuaToiAsync();
+                await TaiTatCaAsync();
+            }
+        }
+        finally
+        {
+            if (!IsDisposed)
+            {
+                btnXoa.Enabled = true;
+            }
         }
     }
 
@@ -301,24 +347,38 @@ public partial class QuanLyMonAnForm : Form
 
     private async Task HienThiMonNgauNhienAsync(bool cuaToi)
     {
+        btnRandomCuaToi.Enabled = false;
+        btnRandomTatCa.Enabled = false;
         lblThongBao.Text = "Đang chọn món ngẫu nhiên...";
-        var mon = await ApiHelper.LayMonAnNgauNhienAsync(cuaToi);
-        if (IsDisposed)
-        {
-            return;
-        }
 
-        if (mon == null)
+        try
         {
-            lblThongBao.Text = "Không có món ăn nào để chọn.";
-            MessageBox.Show(this, "Chưa có món ăn nào trong danh sách.", "Thông báo",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-            return;
-        }
+            var ketQua = await ApiHelper.LayMonAnNgauNhienAsync(cuaToi);
+            if (IsDisposed)
+            {
+                return;
+            }
 
-        lblThongBao.Text = "Hôm nay ăn: " + mon.TenMonAn;
-        using var form = new FormMonNgauNhien(mon);
-        form.ShowDialog(this);
+            if (ketQua.Mon == null)
+            {
+                lblThongBao.Text = ketQua.ThongBao;
+                MessageBox.Show(this, ketQua.ThongBao, "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            lblThongBao.Text = "Hôm nay ăn: " + ketQua.Mon.TenMonAn;
+            using var form = new FormMonNgauNhien(ketQua.Mon);
+            form.ShowDialog(this);
+        }
+        finally
+        {
+            if (!IsDisposed)
+            {
+                btnRandomCuaToi.Enabled = true;
+                btnRandomTatCa.Enabled = true;
+            }
+        }
     }
 
     private async void btnThem_Click(object sender, EventArgs e)
@@ -342,32 +402,42 @@ public partial class QuanLyMonAnForm : Form
 
         btnThem.Enabled = false;
         lblThongBao.Text = "Đang thêm món ăn...";
-        var ketQua = await ApiHelper.ThemMonAnAsync(
-            tenMonAn, txtMoTa.Text.Trim(), txtHinhAnh.Text.Trim(), gia, txtDiaChi.Text.Trim());
-        if (IsDisposed)
+
+        try
         {
-            return;
-        }
+            var ketQua = await ApiHelper.ThemMonAnAsync(
+                tenMonAn, txtMoTa.Text.Trim(), txtHinhAnh.Text.Trim(), gia, txtDiaChi.Text.Trim());
+            if (IsDisposed)
+            {
+                return;
+            }
 
-        btnThem.Enabled = true;
-        MessageBox.Show(this, ketQua.ThongBao, "Thông báo",
-            MessageBoxButtons.OK, ketQua.ThanhCong ? MessageBoxIcon.Information : MessageBoxIcon.Error);
-        if (!ketQua.ThanhCong)
+            MessageBox.Show(this, ketQua.ThongBao, "Thông báo",
+                MessageBoxButtons.OK, ketQua.ThanhCong ? MessageBoxIcon.Information : MessageBoxIcon.Error);
+            if (!ketQua.ThanhCong)
+            {
+                lblThongBao.Text = ketQua.ThongBao;
+                return;
+            }
+
+            txtTenMonAn.Clear();
+            txtMoTa.Clear();
+            txtHinhAnh.Clear();
+            txtGia.Clear();
+            txtDiaChi.Clear();
+
+            trangCuaToi = 1;
+            trangTatCa = 1;
+            await TaiCuaToiAsync();
+            await TaiTatCaAsync();
+            tabControl.SelectedTab = tabCuaToi;
+        }
+        finally
         {
-            lblThongBao.Text = ketQua.ThongBao;
-            return;
+            if (!IsDisposed)
+            {
+                btnThem.Enabled = true;
+            }
         }
-
-        txtTenMonAn.Clear();
-        txtMoTa.Clear();
-        txtHinhAnh.Clear();
-        txtGia.Clear();
-        txtDiaChi.Clear();
-
-        trangCuaToi = 1;
-        trangTatCa = 1;
-        await TaiCuaToiAsync();
-        await TaiTatCaAsync();
-        tabControl.SelectedTab = tabCuaToi;
     }
 }

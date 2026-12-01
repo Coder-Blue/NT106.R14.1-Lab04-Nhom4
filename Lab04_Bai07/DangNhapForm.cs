@@ -22,21 +22,30 @@ public partial class DangNhapForm : Form
         lblThongBao.ForeColor = Color.FromArgb(80, 80, 80);
         lblThongBao.Text = "Đang đăng nhập...";
 
-        var ketQua = await ApiHelper.DangNhapAsync(tenDangNhap, matKhau);
-        if (IsDisposed)
+        try
         {
-            return;
-        }
+            var ketQua = await ApiHelper.DangNhapAsync(tenDangNhap, matKhau);
+            if (IsDisposed)
+            {
+                return;
+            }
 
-        if (ketQua.ThanhCong)
+            if (ketQua.ThanhCong)
+            {
+                DialogResult = DialogResult.OK;
+                Close();
+                return;
+            }
+
+            lblThongBao.ForeColor = Color.FromArgb(190, 60, 60);
+            lblThongBao.Text = ketQua.ThongBao;
+        }
+        finally
         {
-            DialogResult = DialogResult.OK;
-            Close();
-            return;
+            if (!IsDisposed)
+            {
+                btnDangNhap.Enabled = true;
+            }
         }
-
-        btnDangNhap.Enabled = true;
-        lblThongBao.ForeColor = Color.FromArgb(190, 60, 60);
-        lblThongBao.Text = ketQua.ThongBao;
     }
 }
