@@ -15,19 +15,16 @@
     <Compile Remove="Lab04_Bai03\**\*.cs" />
     <Compile Remove="Lab04_Bai04\**\*.cs" />
     <Compile Remove="Lab04_Bai07\**\*.cs" />
-    <Compile Remove="Lab04_Bai07.Api\**\*.cs" />
     <EmbeddedResource Remove="Lab04_Bai01\**\*" />
     <EmbeddedResource Remove="Lab04_Bai02\**\*" />
     <EmbeddedResource Remove="Lab04_Bai03\**\*" />
     <EmbeddedResource Remove="Lab04_Bai04\**\*" />
     <EmbeddedResource Remove="Lab04_Bai07\**\*" />
-    <EmbeddedResource Remove="Lab04_Bai07.Api\**\*" />
     <None Remove="Lab04_Bai01\**\*" />
     <None Remove="Lab04_Bai02\**\*" />
     <None Remove="Lab04_Bai03\**\*" />
     <None Remove="Lab04_Bai04\**\*" />
     <None Remove="Lab04_Bai07\**\*" />
-    <None Remove="Lab04_Bai07.Api\**\*" />
   </ItemGroup>
 
   <ItemGroup>

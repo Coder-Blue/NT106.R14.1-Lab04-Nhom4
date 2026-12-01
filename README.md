@@ -8,17 +8,17 @@
 - **Bài 02 - Download trang web:** nhập URL và chỗ lưu, tải trang về file `.html` rồi hiện nội dung lên form.
 - **Bài 03 - Web Browser:** dùng WebView2 để lướt web, có nút back/forward/reload/home. Ngoài ra còn tải được HTML, tải hình ảnh và xem source của trang.
 - **Bài 04 - Quản lý phòng vé:** lấy danh sách phim từ betacinemas.vn bằng HtmlAgilityPack, lưu ra `phim_betacine.json`. Chọn phim, nhập họ tên/số điện thoại/loại ghế/số lượng vé để tính tiền và đặt vé. Bấm vô ảnh phim để xem chi tiết bằng WebView2.
-- **Bài 07 - Hôm nay ăn gì?:** đăng ký/đăng nhập với API local `Lab04_Bai07.Api` (tự viết bằng ASP.NET Core). Form đăng ký có thêm ngày sinh. Xem món ăn của mình và của cộng đồng (có phân trang), thêm/xóa món, random món. Ảnh món ăn lấy lại từ bài Lab03.
+- **Bài 07 - Hôm nay ăn gì?:** đăng ký/đăng nhập với API local `Lab04_Bai07/Api` (tự viết bằng ASP.NET Core). Form đăng ký có thêm ngày sinh. Xem món ăn của mình và của cộng đồng (có phân trang), thêm/xóa món, random món. Ảnh món ăn lấy lại từ bài Lab03.
 
 ## Chạy API Bài 07
 
 Bài 07 không xài API `nt106.uitiot.vn` nữa mà chạy API riêng ở máy. Mở terminal khác rồi chạy:
 
 ```bash
-dotnet run --project Lab04_Bai07.Api
+dotnet run --project Lab04_Bai07/Api
 ```
 
-API chạy ở `http://localhost:5080`, dữ liệu lưu trong `Lab04_Bai07.Api/bin/Debug/net10.0/App_Data/bai07-data.json`. Có sẵn tài khoản demo `demo` / `123456`; muốn đổi chỗ lưu dữ liệu thì set biến môi trường `BAI07_DATA_PATH`. Muốn đổi port thì set `BAI07_API_URL` cho API và `NT106_API_BASE` cho app.
+API chạy ở `http://localhost:5080`, dữ liệu lưu trong `Lab04_Bai07/Api/bin/Debug/net10.0/App_Data/bai07-data.json`. Có sẵn tài khoản demo `demo` / `123456`; muốn đổi chỗ lưu dữ liệu thì set biến môi trường `BAI07_DATA_PATH`. Muốn đổi port thì set `BAI07_API_URL` cho API và `NT106_API_BASE` cho app.
 
 ## Chạy app
 
@@ -33,6 +33,6 @@ Không thì mở `NT106.R14.1-Lab04-Nhom4.slnx` bằng Visual Studio rồi F5. M
 
 ## Lưu ý
 
-- Bài 04 cần mạng. Bài 07 chạy API local nên không cần mạng, nhưng phải chạy `Lab04_Bai07.Api` trước.
+- Bài 04 cần mạng. Bài 07 chạy API local nên không cần mạng, nhưng phải chạy `Lab04_Bai07/Api` trước.
 - Ảnh trong `Lab04_Bai07/hinh-anh` là lấy từ Lab03, không phải ảnh tự làm.
 - Code ưu tiên dễ đọc, chỗ nào hơi lủng củng thì thông cảm.
