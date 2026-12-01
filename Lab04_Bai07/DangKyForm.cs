@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace NT106.R14._1_Lab04_Nhom4.Bai07;
 
 public partial class DangKyForm : Form
@@ -5,6 +7,7 @@ public partial class DangKyForm : Form
     public DangKyForm()
     {
         InitializeComponent();
+        dtpNgaySinh.MaxDate = DateTime.Today;
     }
 
     private async void btnDangKy_Click(object sender, EventArgs e)
@@ -32,8 +35,12 @@ public partial class DangKyForm : Form
 
         try
         {
+            var ngaySinh = dtpNgaySinh.Checked
+                ? dtpNgaySinh.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+                : null;
+
             var ketQua = await ApiHelper.DangKyAsync(
-                tenDangNhap, email, matKhau, txtHo.Text.Trim(), txtTen.Text.Trim());
+                tenDangNhap, email, matKhau, txtHo.Text.Trim(), txtTen.Text.Trim(), ngaySinh);
             if (IsDisposed)
             {
                 return;

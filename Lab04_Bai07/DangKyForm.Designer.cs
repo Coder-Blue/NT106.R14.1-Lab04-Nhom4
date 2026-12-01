@@ -30,6 +30,8 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07
             txtHo = new TextBox();
             lblTen = new Label();
             txtTen = new TextBox();
+            lblNgaySinh = new Label();
+            dtpNgaySinh = new DateTimePicker();
             lblThongBao = new Label();
             btnDangKy = new Button();
             btnHuy = new Button();
@@ -156,14 +158,37 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07
             txtTen.Size = new Size(190, 25);
             txtTen.TabIndex = 12;
             //
+            // lblNgaySinh
+            //
+            lblNgaySinh.AutoSize = true;
+            lblNgaySinh.Font = new Font("Segoe UI", 9F);
+            lblNgaySinh.Location = new Point(20, 308);
+            lblNgaySinh.Name = "lblNgaySinh";
+            lblNgaySinh.Size = new Size(137, 15);
+            lblNgaySinh.TabIndex = 13;
+            lblNgaySinh.Text = "Ngày sinh (không bắt buộc)";
+            //
+            // dtpNgaySinh
+            //
+            dtpNgaySinh.Checked = false;
+            dtpNgaySinh.CustomFormat = "dd/MM/yyyy";
+            dtpNgaySinh.Font = new Font("Segoe UI", 10F);
+            dtpNgaySinh.Format = DateTimePickerFormat.Custom;
+            dtpNgaySinh.Location = new Point(20, 326);
+            dtpNgaySinh.Name = "dtpNgaySinh";
+            dtpNgaySinh.ShowCheckBox = true;
+            dtpNgaySinh.Size = new Size(190, 25);
+            dtpNgaySinh.TabIndex = 14;
+            dtpNgaySinh.Value = new DateTime(2000, 1, 1, 0, 0, 0, 0);
+            //
             // lblThongBao
             //
             lblThongBao.Font = new Font("Segoe UI", 9F);
             lblThongBao.ForeColor = Color.FromArgb(190, 60, 60);
-            lblThongBao.Location = new Point(20, 308);
+            lblThongBao.Location = new Point(20, 366);
             lblThongBao.Name = "lblThongBao";
             lblThongBao.Size = new Size(400, 36);
-            lblThongBao.TabIndex = 13;
+            lblThongBao.TabIndex = 15;
             //
             // btnDangKy
             //
@@ -173,10 +198,10 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07
             btnDangKy.FlatStyle = FlatStyle.Flat;
             btnDangKy.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnDangKy.ForeColor = Color.White;
-            btnDangKy.Location = new Point(20, 355);
+            btnDangKy.Location = new Point(20, 410);
             btnDangKy.Name = "btnDangKy";
             btnDangKy.Size = new Size(190, 38);
-            btnDangKy.TabIndex = 14;
+            btnDangKy.TabIndex = 16;
             btnDangKy.Text = "Đăng ký";
             btnDangKy.UseVisualStyleBackColor = false;
             btnDangKy.Click += btnDangKy_Click;
@@ -190,10 +215,10 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07
             btnHuy.FlatStyle = FlatStyle.Flat;
             btnHuy.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnHuy.ForeColor = Color.White;
-            btnHuy.Location = new Point(230, 355);
+            btnHuy.Location = new Point(230, 410);
             btnHuy.Name = "btnHuy";
             btnHuy.Size = new Size(190, 38);
-            btnHuy.TabIndex = 15;
+            btnHuy.TabIndex = 17;
             btnHuy.Text = "Hủy";
             btnHuy.UseVisualStyleBackColor = false;
             //
@@ -204,10 +229,12 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
             CancelButton = btnHuy;
-            ClientSize = new Size(444, 416);
+            ClientSize = new Size(444, 470);
             Controls.Add(btnHuy);
             Controls.Add(btnDangKy);
             Controls.Add(lblThongBao);
+            Controls.Add(dtpNgaySinh);
+            Controls.Add(lblNgaySinh);
             Controls.Add(txtTen);
             Controls.Add(lblTen);
             Controls.Add(txtHo);
@@ -246,6 +273,8 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07
         private TextBox txtHo;
         private Label lblTen;
         private TextBox txtTen;
+        private Label lblNgaySinh;
+        private DateTimePicker dtpNgaySinh;
         private Label lblThongBao;
         private Button btnDangKy;
         private Button btnHuy;
