@@ -18,7 +18,7 @@ Bài 07 không xài API `nt106.uitiot.vn` nữa mà chạy API riêng ở máy. 
 dotnet run --project Lab04_Bai07.Api
 ```
 
-API chạy ở `http://localhost:5080`, dữ liệu lưu trong `Lab04_Bai07.Api/bin/Debug/net10.0/App_Data/bai07-data.json`. Có sẵn tài khoản demo `demo` / `123456`; muốn đổi chỗ lưu dữ liệu thì set biến môi trường `BAI07_DATA_PATH`.
+API chạy ở `http://localhost:5080`, dữ liệu lưu trong `Lab04_Bai07.Api/bin/Debug/net10.0/App_Data/bai07-data.json`. Có sẵn tài khoản demo `demo` / `123456`; muốn đổi chỗ lưu dữ liệu thì set biến môi trường `BAI07_DATA_PATH`. Muốn đổi port thì set `BAI07_API_URL` cho API và `NT106_API_BASE` cho app.
 
 ## Chạy app
 
