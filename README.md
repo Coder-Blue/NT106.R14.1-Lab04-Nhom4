@@ -6,7 +6,7 @@
 
 - **Bài 01 - Hiển thị HTML:** nhập URL rồi bấm GET, chương trình tải HTML bằng `WebRequest`/`WebResponse` và in ra `RichTextBox`. Có đọc charset từ header hoặc thẻ meta nên trang tiếng Việt không bị lỗi font.
 - **Bài 02 - Download trang web:** nhập URL và chỗ lưu, tải trang về file `.html` rồi hiện nội dung lên form.
-- **Bài 03 - Web Browser:** dùng WebView2 để lướt web, có nút back/forward/reload/home. Ngoài ra còn tải được HTML, tải hình ảnh và xem source của trang.
+- **Bài 03 - Web Browser:** dùng WebView2 để lướt web, có nút back/forward/reload/home. Ngoài ra còn tải được HTML, tải hình ảnh, tải CSS/JS (lưu kèm file HTML đã trỏ sang CSS/JS tải về để mở offline) và xem source của trang.
 - **Bài 04 - Quản lý phòng vé:** lấy danh sách phim từ betacinemas.vn bằng HtmlAgilityPack, lưu ra `phim_betacine.json`. Chọn phim, nhập họ tên/số điện thoại/loại ghế/số lượng vé để tính tiền và đặt vé. Bấm vô ảnh phim để xem chi tiết bằng WebView2.
 - **Bài 07 - Hôm nay ăn gì?:** đăng ký/đăng nhập với API local `Lab04_Bai07/Api` (tự viết bằng ASP.NET Core). Form đăng ký có thêm ngày sinh. Xem món ăn của mình và của cộng đồng (có phân trang), thêm/xóa món, random món. Ảnh món ăn lấy lại từ bài Lab03.
 

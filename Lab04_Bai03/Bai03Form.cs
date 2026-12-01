@@ -286,6 +286,7 @@ public partial class Bai03Form : Form
 
         btnTaiHinh.Enabled = false;
         btnTaiHtml.Enabled = false;
+        btnTaiCssJs.Enabled = false;
         btnXemNguon.Enabled = false;
         progressBar.Visible = false;
 
@@ -354,6 +355,172 @@ public partial class Bai03Form : Form
         {
             if (!IsDisposed)
             {
+                btnTaiHinh.Enabled = true;
+                btnTaiHtml.Enabled = true;
+                btnTaiCssJs.Enabled = true;
+                btnXemNguon.Enabled = true;
+            }
+        }
+    }
+
+    private async void btnTaiCssJs_Click(object sender, EventArgs e)
+    {
+        var uri = LayUriHienTai();
+        if (uri == null)
+        {
+            MessageBox.Show(this, "Chưa có địa chỉ trang web.", "Lỗi",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        using var dialog = new FolderBrowserDialog
+        {
+            Description = "Chọn thư mục lưu CSS/JS của trang web"
+        };
+
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+        {
+            return;
+        }
+
+        btnTaiCssJs.Enabled = false;
+        btnTaiHinh.Enabled = false;
+        btnTaiHtml.Enabled = false;
+        btnXemNguon.Enabled = false;
+        progressBar.Visible = false;
+
+        try
+        {
+            lblTrangThai.Text = "Đang đọc HTML...";
+            var html = await LayHtmlAsync(uri);
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            var dsCss = HtmlHelper.LayDanhSachCss(html, uri);
+            var dsJs = HtmlHelper.LayDanhSachJs(html, uri);
+
+            if (dsCss.Count == 0 && dsJs.Count == 0)
+            {
+                MessageBox.Show(this, "Trang này không có file CSS/JS bên ngoài.", "Thông báo",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                lblTrangThai.Text = "Trang không có CSS/JS bên ngoài.";
+                return;
+            }
+
+            var thuMucCss = Path.Combine(dialog.SelectedPath, "css");
+            var thuMucJs = Path.Combine(dialog.SelectedPath, "js");
+            if (dsCss.Count > 0)
+            {
+                Directory.CreateDirectory(thuMucCss);
+            }
+            if (dsJs.Count > 0)
+            {
+                Directory.CreateDirectory(thuMucJs);
+            }
+
+            progressBar.Maximum = dsCss.Count + dsJs.Count;
+            progressBar.Value = 0;
+            progressBar.Visible = true;
+
+            var daDungCss = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var daDungJs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            // ánh xạ URL gốc -> đường dẫn tương đối trong thư mục đã lưu
+            var duongDanMoi = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var soCss = 0;
+            var soJs = 0;
+
+            foreach (var cssUri in dsCss)
+            {
+                try
+                {
+                    var css = await Http.GetStringAsync(cssUri);
+                    if (IsDisposed)
+                    {
+                        return;
+                    }
+
+                    var ten = HtmlHelper.LayTenFile(cssUri, daDungCss, ".css");
+                    await File.WriteAllTextAsync(Path.Combine(thuMucCss, ten),
+                        HtmlHelper.VietLaiCss(css, cssUri), Encoding.UTF8);
+                    duongDanMoi[cssUri.AbsoluteUri] = "css/" + ten;
+                    soCss++;
+                }
+                catch
+                {
+                    // file nào lỗi thì bỏ qua, tải tiếp file khác
+                }
+
+                if (IsDisposed)
+                {
+                    return;
+                }
+
+                progressBar.Value++;
+                lblTrangThai.Text = $"Đang tải CSS/JS {progressBar.Value}/{progressBar.Maximum}...";
+            }
+
+            foreach (var jsUri in dsJs)
+            {
+                try
+                {
+                    var data = await Http.GetByteArrayAsync(jsUri);
+                    if (IsDisposed)
+                    {
+                        return;
+                    }
+
+                    var ten = HtmlHelper.LayTenFile(jsUri, daDungJs, ".js");
+                    await File.WriteAllBytesAsync(Path.Combine(thuMucJs, ten), data);
+                    duongDanMoi[jsUri.AbsoluteUri] = "js/" + ten;
+                    soJs++;
+                }
+                catch
+                {
+                    // file nào lỗi thì bỏ qua, tải tiếp file khác
+                }
+
+                if (IsDisposed)
+                {
+                    return;
+                }
+
+                progressBar.Value++;
+                lblTrangThai.Text = $"Đang tải CSS/JS {progressBar.Value}/{progressBar.Maximum}...";
+            }
+
+            // lưu lại HTML đã trỏ sang file CSS/JS vừa tải để mở được offline
+            var htmlMoi = HtmlHelper.ThayTaiNguyenTrongHtml(html, uri, duongDanMoi);
+            var tenHtml = HtmlHelper.LamTenAnToan(uri.Host) + ".html";
+            var duongDanHtml = Path.Combine(dialog.SelectedPath, tenHtml);
+            await File.WriteAllTextAsync(duongDanHtml, htmlMoi, Encoding.UTF8);
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            lblTrangThai.Text = $"Đã tải {soCss} CSS, {soJs} JS và lưu {tenHtml} vào {dialog.SelectedPath}";
+            MessageBox.Show(this,
+                $"Đã tải {soCss}/{dsCss.Count} CSS và {soJs}/{dsJs.Count} JS.\n" +
+                $"Đã lưu trang {tenHtml} (đã trỏ sang CSS/JS tải về).",
+                "Hoàn tất", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex)
+        {
+            if (IsDisposed)
+            {
+                return;
+            }
+
+            lblTrangThai.Text = "Lỗi.";
+            MessageBox.Show(this, ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+        finally
+        {
+            if (!IsDisposed)
+            {
+                btnTaiCssJs.Enabled = true;
                 btnTaiHinh.Enabled = true;
                 btnTaiHtml.Enabled = true;
                 btnXemNguon.Enabled = true;
