@@ -8,8 +8,5 @@ public class Phim
     public string HinhAnh = string.Empty;
     public string DuongDanChiTiet = string.Empty;
 
-    /// <summary>
-    /// Thông tin chi tiết lấy từ trang chi-tiet-phim.htm. Null nghĩa là chưa tải.
-    /// </summary>
     public PhimChiTiet? ChiTiet;
 }

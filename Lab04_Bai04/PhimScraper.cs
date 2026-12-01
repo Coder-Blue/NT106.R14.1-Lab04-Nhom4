@@ -5,12 +5,6 @@ using HtmlAgilityPack;
 
 namespace NT106.R14._1_Lab04_Nhom4.Bai04;
 
-/// <summary>
-/// Tải và bóc tách dữ liệu phim từ betacinemas.vn.
-/// - Trang danh sách (phim.htm) cho thông tin tóm tắt.
-/// - Trang chi tiết (chi-tiet-phim.htm?gf=...) cho mô tả, đạo diễn, diễn viên,
-///   thể loại, thời lượng, ngôn ngữ, ngày khởi chiếu, độ tuổi, trailer...
-/// </summary>
 public static class PhimScraper
 {
     private static readonly HttpClient Http = TaoHttpClient();
@@ -41,7 +35,6 @@ public static class PhimScraper
         return TrichXuatChiTiet(html, diaChi);
     }
 
-    /// <summary>Bóc tách danh sách phim từ HTML trang phim.htm.</summary>
     public static List<Phim> TrichXuatDanhSach(string html, Uri diaChiTrang)
     {
         var ketQua = new List<Phim>();
@@ -115,7 +108,6 @@ public static class PhimScraper
         return ketQua;
     }
 
-    /// <summary>Bóc tách toàn bộ thông tin từ HTML trang chi-tiet-phim.htm.</summary>
     public static PhimChiTiet TrichXuatChiTiet(string html, Uri diaChiTrang)
     {
         var ketQua = new PhimChiTiet();
