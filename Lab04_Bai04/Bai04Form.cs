@@ -1,7 +1,5 @@
 using System.Text.Encodings.Web;
 using System.Text.Json;
-using System.Text.RegularExpressions;
-using HtmlAgilityPack;
 
 namespace NT106.R14._1_Lab04_Nhom4.Bai04;
 
@@ -10,7 +8,6 @@ public partial class Bai04Form : Form
     private const string UrlMacDinh = "https://betacinemas.vn/phim.htm";
     private const string TenFileJson = "phim_betacine.json";
 
-    private static readonly HttpClient Http = TaoHttpClient();
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         WriteIndented = true,
@@ -31,14 +28,6 @@ public partial class Bai04Form : Form
         CapNhatTongTien();
     }
 
-    private static HttpClient TaoHttpClient()
-    {
-        var client = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
-        client.DefaultRequestHeaders.UserAgent.ParseAdd(
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36");
-        return client;
-    }
-
     private async void btnTai_Click(object sender, EventArgs e)
     {
         if (!Uri.TryCreate(txtUrl.Text.Trim(), UriKind.Absolute, out var diaChi) ||
@@ -57,8 +46,7 @@ public partial class Bai04Form : Form
 
         try
         {
-            var html = await Http.GetStringAsync(diaChi);
-            var danhSach = await Task.Run(() => TrichXuatPhim(html, diaChi));
+            var danhSach = await PhimScraper.TaiDanhSachAsync(diaChi);
 
             if (danhSach.Count == 0)
             {
@@ -100,92 +88,6 @@ public partial class Bai04Form : Form
         {
             btnTai.Enabled = true;
         }
-    }
-
-    private static List<Phim> TrichXuatPhim(string html, Uri diaChiTrang)
-    {
-        var ketQua = new List<Phim>();
-        var daCo = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-
-        var document = new HtmlAgilityPack.HtmlDocument();
-        document.LoadHtml(html);
-
-        var cacKhoiPhim = document.DocumentNode.SelectNodes(
-            "//div[contains(concat(' ', normalize-space(@class), ' '), ' film-info ')]");
-        if (cacKhoiPhim == null)
-        {
-            return ketQua;
-        }
-
-        foreach (var khoi in cacKhoiPhim)
-        {
-            var tieuDe = khoi.SelectSingleNode(".//h3");
-            var lienKet = tieuDe?.SelectSingleNode(".//a[@href]");
-            if (tieuDe == null || lienKet == null)
-            {
-                continue;
-            }
-
-            var href = lienKet.GetAttributeValue("href", string.Empty).Trim();
-            if (!Uri.TryCreate(diaChiTrang, href, out var duongDanChiTiet) ||
-                !daCo.Add(duongDanChiTiet.AbsoluteUri))
-            {
-                continue;
-            }
-
-            var tenPhim = HtmlEntity.DeEntitize(tieuDe.GetAttributeValue("title", string.Empty)).Trim();
-            if (tenPhim.Length == 0)
-            {
-                tenPhim = HtmlEntity.DeEntitize(lienKet.InnerText).Trim();
-            }
-
-            var theLoai = string.Empty;
-            var thoiLuong = string.Empty;
-            var cacDong = khoi.SelectNodes(".//li");
-            if (cacDong != null && cacDong.Count > 0)
-            {
-                theLoai = LayGiaTriDong(cacDong[0]);
-                if (cacDong.Count > 1)
-                {
-                    thoiLuong = LayGiaTriDong(cacDong[1]);
-                }
-            }
-
-            var hang = khoi.Ancestors("div")
-                .FirstOrDefault(d => d.GetAttributeValue("class", string.Empty)
-                    .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-                    .Contains("row"));
-            var anh = hang?.SelectSingleNode(".//div[contains(@class,'product-item')]//img");
-            var hinhAnh = anh?.GetAttributeValue("src", string.Empty).Trim() ?? string.Empty;
-            if (hinhAnh.Length > 0 && Uri.TryCreate(diaChiTrang, hinhAnh, out var diaChiAnh))
-            {
-                hinhAnh = diaChiAnh.AbsoluteUri;
-            }
-
-            ketQua.Add(new Phim
-            {
-                TenPhim = tenPhim,
-                TheLoai = theLoai,
-                ThoiLuong = thoiLuong,
-                HinhAnh = hinhAnh,
-                DuongDanChiTiet = duongDanChiTiet.AbsoluteUri
-            });
-        }
-
-        return ketQua;
-    }
-
-    private static string LayGiaTriDong(HtmlNode dong)
-    {
-        var nhan = dong.SelectSingleNode(".//span");
-        var noiDung = dong.InnerText;
-        if (nhan != null)
-        {
-            noiDung = noiDung.Replace(nhan.InnerText, string.Empty);
-        }
-
-        noiDung = HtmlEntity.DeEntitize(noiDung);
-        return Regex.Replace(noiDung, @"\s+", " ").Trim();
     }
 
     private Panel TaoThePhim(Phim phim)
@@ -231,12 +133,25 @@ public partial class Bai04Form : Form
             Font = new Font("Segoe UI", 9F, FontStyle.Bold),
             Cursor = Cursors.Hand
         };
-        ten.Click += (_, _) => ChonPhim(phim);
+        ten.Click += (_, _) => MoChiTiet(phim);
+
+        var btnChiTiet = new Button
+        {
+            Location = new Point(10, 318),
+            Size = new Size(98, 26),
+            Text = "Chi tiết",
+            BackColor = Color.FromArgb(240, 240, 240),
+            FlatStyle = FlatStyle.Flat,
+            Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+            Cursor = Cursors.Hand
+        };
+        btnChiTiet.FlatAppearance.BorderSize = 1;
+        btnChiTiet.Click += (_, _) => MoChiTiet(phim);
 
         var btnChon = new Button
         {
-            Location = new Point(58, 318),
-            Size = new Size(108, 26),
+            Location = new Point(117, 318),
+            Size = new Size(98, 26),
             Text = "Chọn vé",
             BackColor = Color.FromArgb(51, 122, 183),
             ForeColor = Color.White,
@@ -249,20 +164,34 @@ public partial class Bai04Form : Form
 
         the.Controls.Add(anh);
         the.Controls.Add(ten);
+        the.Controls.Add(btnChiTiet);
         the.Controls.Add(btnChon);
         return the;
     }
 
     private void MoChiTiet(Phim phim)
     {
-        var form = new FormChiTietPhim(phim.TenPhim, phim.DuongDanChiTiet);
-        form.Show(this);
+        using var form = new FormChiTietPhim(phim);
+        if (form.ShowDialog(this) == DialogResult.OK)
+        {
+            ChonPhim(phim);
+            lblTrangThai.Text = "Đã chọn phim, nhập thông tin khách hàng để đặt vé.";
+            txtKhachHang.Focus();
+        }
     }
 
     private void ChonPhim(Phim phim)
     {
         phimDangChon = phim;
-        lblPhimChon.Text = $"Phim: {phim.TenPhim}\n{phim.TheLoai} - {phim.ThoiLuong}";
+        var theLoai = string.IsNullOrWhiteSpace(phim.TheLoai) ? phim.ChiTiet?.TheLoai : phim.TheLoai;
+        var thoiLuong = string.IsNullOrWhiteSpace(phim.ThoiLuong) ? phim.ChiTiet?.ThoiLuong : phim.ThoiLuong;
+        var moTaThem = string.IsNullOrWhiteSpace(theLoai) ? "" : $"\n{theLoai}";
+        if (!string.IsNullOrWhiteSpace(thoiLuong))
+        {
+            moTaThem += " - " + thoiLuong;
+        }
+
+        lblPhimChon.Text = $"Phim: {phim.TenPhim}{moTaThem}";
         CapNhatTongTien();
     }
 
@@ -318,14 +247,17 @@ public partial class Bai04Form : Form
         var donGia = LayGiaVe();
         var tongTien = donGia * soLuong;
         var loaiGhe = cboLoaiGhe.Text.Split('-')[0].Trim();
+        var chiTiet = phimDangChon.ChiTiet;
 
         var thongTin =
             "ĐẶT VÉ THÀNH CÔNG\r\n\r\n" +
             $"Khách hàng: {tenKhach}\r\n" +
             $"Số điện thoại: {soDienThoai}\r\n" +
             $"Phim: {phimDangChon.TenPhim}\r\n" +
-            $"Thể loại: {phimDangChon.TheLoai}\r\n" +
-            $"Thời lượng: {phimDangChon.ThoiLuong}\r\n" +
+            $"Thể loại: {chiTiet?.TheLoai ?? phimDangChon.TheLoai}\r\n" +
+            $"Thời lượng: {chiTiet?.ThoiLuong ?? phimDangChon.ThoiLuong}\r\n" +
+            (string.IsNullOrWhiteSpace(chiTiet?.NgayKhoiChieu) ? "" : $"Ngày khởi chiếu: {chiTiet!.NgayKhoiChieu}\r\n") +
+            (string.IsNullOrWhiteSpace(chiTiet?.DaoDien) ? "" : $"Đạo diễn: {chiTiet!.DaoDien}\r\n") +
             $"Loại ghế: {loaiGhe}\r\n" +
             $"Số lượng vé: {soLuong}\r\n" +
             $"Đơn giá: {donGia:N0} đ\r\n" +
