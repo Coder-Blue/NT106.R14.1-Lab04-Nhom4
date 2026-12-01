@@ -18,6 +18,9 @@
 # Visual Studio user settings
 *.csproj.user
 
+# Local ASP.NET Core launch profiles (Visual Studio generates random ports)
+**/Properties/launchSettings.json
+
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 
