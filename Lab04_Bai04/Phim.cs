@@ -7,4 +7,6 @@ public class Phim
     public string ThoiLuong = string.Empty;
     public string HinhAnh = string.Empty;
     public string DuongDanChiTiet = string.Empty;
+
+    public PhimChiTiet? ChiTiet;
 }

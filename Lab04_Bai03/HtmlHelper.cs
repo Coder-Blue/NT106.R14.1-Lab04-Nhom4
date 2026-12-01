@@ -125,9 +125,6 @@ public static class HtmlHelper
         return ketQua;
     }
 
-    /// <summary>
-    /// Đổi đường dẫn tương đối trong file CSS thành đường dẫn tuyệt đối để file CSS tải về vẫn hiển thị đúng.
-    /// </summary>
     public static string VietLaiCss(string css, Uri cssUri)
     {
         css = CssUrlRegex.Replace(css, m =>
@@ -143,9 +140,6 @@ public static class HtmlHelper
         return css;
     }
 
-    /// <summary>
-    /// Trỏ các thẻ link/script (và CSS nội tuyến) sang file đã tải về máy.
-    /// </summary>
     public static string ThayTaiNguyenTrongHtml(
         string html,
         Uri pageUri,

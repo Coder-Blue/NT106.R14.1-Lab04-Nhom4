@@ -7,7 +7,7 @@
 - **Bài 01 - Hiển thị HTML:** nhập URL rồi bấm GET, chương trình tải HTML bằng `WebRequest`/`WebResponse` và in ra `RichTextBox`. Có đọc charset từ header hoặc thẻ meta nên trang tiếng Việt không bị lỗi font.
 - **Bài 02 - Download trang web:** nhập URL và chỗ lưu, tải trang về file `.html` rồi hiện nội dung lên form.
 - **Bài 03 - Web Browser:** dùng WebView2 để lướt web, có nút back/forward/reload/home. Ngoài ra còn tải được HTML, tải hình ảnh, tải CSS/JS (lưu kèm file HTML đã trỏ sang CSS/JS tải về để mở offline) và xem source của trang.
-- **Bài 04 - Quản lý phòng vé:** lấy danh sách phim từ betacinemas.vn bằng HtmlAgilityPack, lưu ra `phim_betacine.json`. Chọn phim, nhập họ tên/số điện thoại/loại ghế/số lượng vé để tính tiền và đặt vé. Bấm vô ảnh phim để xem chi tiết bằng WebView2.
+- **Bài 04 - Quản lý phòng vé:** lấy danh sách phim từ betacinemas.vn bằng HtmlAgilityPack, lưu ra `phim_betacine.json`. Bấm vào ảnh/tên hoặc nút **Chi tiết** để mở hộp thoại chi tiết: chương trình tải thêm trang `chi-tiet-phim.htm?gf=...` của từng phim để lấy mô tả, đạo diễn, diễn viên, thể loại, thời lượng, ngôn ngữ, ngày khởi chiếu, độ tuổi, trailer. Trong hộp thoại bấm **CHỌN PHIM & ĐẶT VÉ** để đưa phim sang phần đặt vé, sau đó nhập họ tên/số điện thoại/loại ghế/số lượng vé để tính tiền và đặt vé.
 - **Bài 07 - Hôm nay ăn gì?:** đăng ký/đăng nhập với API local `Lab04_Bai07/Api` (tự viết bằng ASP.NET Core). Form đăng ký có thêm ngày sinh. Xem món ăn của mình và của cộng đồng (có phân trang), thêm/xóa món, random món. Ảnh món ăn lấy lại từ bài Lab03.
 
 ## Chạy API Bài 07
@@ -22,7 +22,7 @@ API chạy ở `http://localhost:5080`, dữ liệu lưu trong `Lab04_Bai07/Api/
 
 ## Chạy app
 
-Cần Windows với .NET 10 SDK. Bài 03 với 04 xài WebView2 nên máy cần có WebView2 Runtime (máy nào cài Edge mới thì thường có sẵn).
+Cần Windows với .NET 10 SDK. Bài 03 xài WebView2 nên máy cần có WebView2 Runtime (máy nào cài Edge mới thì thường có sẵn).
 
 ```bash
 dotnet build NT106.R14.1-Lab04-Nhom4.slnx
