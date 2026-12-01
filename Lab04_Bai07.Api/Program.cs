@@ -78,8 +78,13 @@ app.MapPost("/auth/token", async (HttpRequest request, DataStore store, TokenSer
     });
 });
 
-app.MapPost("/api/v1/user/signup", (SignupRequest yeuCau, DataStore store) =>
+app.MapPost("/api/v1/user/signup", (SignupRequest? yeuCau, DataStore store) =>
 {
+    if (yeuCau == null)
+    {
+        return Results.BadRequest(new ErrorResponse { Detail = "Thiếu dữ liệu đăng ký." });
+    }
+
     var loi = KiemTraDangKy(yeuCau);
     if (loi != null)
     {
@@ -129,12 +134,17 @@ app.MapPost("/api/v1/monan/my-dishes",
 });
 
 app.MapPost("/api/v1/monan/add",
-    (AddDishRequest yeuCau, HttpContext context, DataStore store, TokenService tokens) =>
+    (AddDishRequest? yeuCau, HttpContext context, DataStore store, TokenService tokens) =>
 {
     var userId = LayUserId(context, tokens);
     if (userId == null)
     {
         return Results.Unauthorized();
+    }
+
+    if (yeuCau == null)
+    {
+        return Results.BadRequest(new ErrorResponse { Detail = "Thiếu dữ liệu món ăn." });
     }
 
     if (string.IsNullOrWhiteSpace(yeuCau.TenMonAn))
