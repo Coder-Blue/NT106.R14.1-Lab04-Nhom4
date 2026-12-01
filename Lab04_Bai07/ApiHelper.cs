@@ -8,7 +8,7 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07;
 
 public static class ApiHelper
 {
-    private const string DiaChiMacDinh = "https://nt106.uitiot.vn";
+    private const string DiaChiMacDinh = "http://localhost:5080";
     private const int ThoiGianChoMacDinhGiay = 30;
     private const int SoTrangToiDa = 50;
     private const int SoDongMoiTrangKhiRandom = 100;
@@ -132,12 +132,13 @@ public static class ApiHelper
     {
         if (ex is TimeoutException)
         {
-            return ex.Message + " Có thể server đang bận hoặc mạng bị chặn, bạn thử lại sau nhé.";
+            return ex.Message + " Kiểm tra API đã chạy chưa hoặc thử lại sau nhé.";
         }
 
         if (ex is HttpRequestException)
         {
-            return "Không kết nối được tới " + DiaChiGoc + ". Kiểm tra mạng rồi thử lại.";
+            return "Không kết nối được tới " + DiaChiGoc +
+                   ". Chạy Lab04_Bai07.Api trước rồi thử lại.";
         }
 
         if (ex is JsonException)
@@ -294,7 +295,7 @@ public static class ApiHelper
     }
 
     public static async Task<(bool ThanhCong, string ThongBao)> DangKyAsync(
-        string tenDangNhap, string email, string matKhau, string ho, string ten)
+        string tenDangNhap, string email, string matKhau, string ho, string ten, string? ngaySinh = null)
     {
         try
         {
@@ -306,6 +307,11 @@ public static class ApiHelper
                 { "first_name", ten },
                 { "last_name", ho }
             };
+
+            if (!string.IsNullOrWhiteSpace(ngaySinh))
+            {
+                duLieu["birthday"] = ngaySinh.Trim();
+            }
 
             var phanHoi = await GuiAsync(() =>
             {

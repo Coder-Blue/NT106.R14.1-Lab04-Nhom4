@@ -46,7 +46,7 @@ namespace NT106.R14._1_Lab04_Nhom4.Bai07
             lblPhuDe.Name = "lblPhuDe";
             lblPhuDe.Size = new Size(900, 24);
             lblPhuDe.TabIndex = 1;
-            lblPhuDe.Text = "Chọn món ăn ngẫu nhiên từ API nt106.uitiot.vn";
+            lblPhuDe.Text = "Chọn món ăn ngẫu nhiên từ API local Lab04_Bai07.Api";
             lblPhuDe.TextAlign = ContentAlignment.MiddleCenter;
             //
             // lblTrangThai
